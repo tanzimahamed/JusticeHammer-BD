@@ -2,9 +2,9 @@
 
 A role-based case reporting and legal assistance platform (PHP/MySQL) connecting **litigants**, **lawyers**, and **officials** — featuring real-time notifications, priority-based case triage, full-text search, an analytics dashboard, multi-lawyer bidding, and ML-powered case severity prediction.
 
-> **Course:** ICE 3244 — Database Management Systems (L-3/T-1)
-> **Department:** Information & Communication Engineering, Daffodil International University
-> **Term:** Fall 2026
+> **Course:** ICE 3244 — Database Management Systems (L-3/T-1) <b>
+> **Department:** Information & Communication Engineering, Daffodil International University <b>
+> **Term:** Fall 2026 <b>
 >
 > This project is inspired by the original **JusticeHammer** system and has been independently extended by our team with additional database features, workflows, and machine learning integration as part of our DBMS term project.
 
