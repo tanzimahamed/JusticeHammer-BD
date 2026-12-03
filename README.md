@@ -310,8 +310,7 @@ Protected routes require a valid session and appropriate authorization. State-ch
 ### 1. Clone the repository
 
 ```powershell
-git clone https://github.com/samiul242-50-049-star/JusticeHammer-BD.git
-cd JusticeHammer-BD
+git clone https://github.com/tanzimahamed/JusticeHammer-BD.git
 npm ci
 ```
 
