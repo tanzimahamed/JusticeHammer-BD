@@ -632,4 +632,11 @@ Maintain a verified contribution log after each member completes work:
 
 ---
 
-**JusticeHammer-BD — Academic Database Management Systems Project**
+
+## 👥 Project Team
+
+This project was developed by a team of four
+students as part of the Database Management Systems Project Course Project.
+
+For team members, student IDs, and individual
+responsibilities, see [TEAM.md](TEAM.md).
