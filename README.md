@@ -529,8 +529,8 @@ See [Security Specification](security_spec.md) for the detailed implementation p
 | --- | --- | --- | --- | --- |
 | 01 | Md Samiul Haque | [242-50-049] | [https://github.com/samiulzj-maker] | Database design, MySQL and deployment |
 | 02 | Tanzim Ahamed | [242-50-036] | [https://github.com/tanzimahamed] | Frontend and user interface |
-| 03 | Najmul Islam | [242-50-037] | [GitHub username] | Backend, authentication and security |
-| 04 | Shahadat Hossain | [242-50-034] | [GitHub username] | API client, state management, testing and documentation |
+| 03 | Najmul Islam | [242-50-037] | [https://github.com/Najmulislam-nj] | Backend, authentication and security |
+| 04 | Shahadat Hossain | [242-50-034] | [https://github.com/sam7103] | API client, state management, testing and documentation |
 
 ### Member 01 — Md Samiul Haque: Database and deployment
 
