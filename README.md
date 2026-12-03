@@ -523,16 +523,16 @@ See [Security Specification](security_spec.md) for the detailed implementation p
 
 ## Team Members and Work Contribution
 
-**Team size: 4 members.** The following is the proposed responsibility and file-ownership plan. Replace the placeholders with actual names, student IDs and GitHub usernames; record only work each member genuinely performed. The numbering below follows the team's database-first allocation, which differs from the ordering in `docs/database.md` but uses the same general work areas.
+**Team size: 4 members.** The following is the proposed responsibility and file-ownership plan. Names are supplied by the team; complete the student IDs and GitHub usernames. Record only work each member genuinely performed. The planned workload is 30%, 30%, 20%, and 20% respectively; this is an allocation of upcoming work, not measured GitHub contribution or a claim of completed authorship. The numbering below follows the team's database-first allocation, which differs from the ordering in `docs/database.md` but uses the same general work areas.
 
 | Member | Student name | Student ID | GitHub username | Assigned responsibility |
 | --- | --- | --- | --- | --- |
-| 01 | [Member 1 Name] | [Student ID] | [GitHub username] | Database design, MySQL and deployment |
-| 02 | [Member 2 Name] | [Student ID] | [GitHub username] | Frontend and user interface |
-| 03 | [Member 3 Name] | [Student ID] | [GitHub username] | Backend, authentication and security |
-| 04 | [Member 4 Name] | [Student ID] | [GitHub username] | API client, state management, testing and documentation |
+| 01 | Md Samiul Haque | [Student ID] | [GitHub username] | Database design, MySQL and deployment |
+| 02 | Tanzim Ahamed | [Student ID] | [GitHub username] | Frontend and user interface |
+| 03 | Najmul Islam | [Student ID] | [GitHub username] | Backend, authentication and security |
+| 04 | Shahadat Hossain | [Student ID] | [GitHub username] | API client, state management, testing and documentation |
 
-### Member 01 — Database and deployment
+### Member 01 — Md Samiul Haque: Database and deployment
 
 **Branch:** `database`
 
@@ -541,9 +541,9 @@ See [Security Specification](security_spec.md) for the detailed implementation p
 - Configure MySQL connectivity, Railway deployment and database demonstration queries.
 - Document database relationships and migration procedures.
 
-**Assigned files:** `sql/`, `scripts/migrate.mjs`, `scripts/create-owner-admin.mjs`, `src/server/mysqlConnection.mjs`, `src/server/mysqlPool.ts`, `railway.json`, `.env.example`, `.gitignore`, `docs/database.md`.
+**Assigned files:** `sql/`, `scripts/migrate.mjs`, `scripts/create-owner-admin.mjs`, `scripts/mysqlConnection.test.mjs`, `src/server/mysqlConnection.mjs`, `src/server/mysqlPool.ts`, `railway.json`, `.env.example`, `.gitignore`, `docs/database.md`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`.
 
-### Member 02 — Frontend and UI
+### Member 02 — Tanzim Ahamed: Frontend and UI
 
 **Branch:** `frontend-ui`
 
@@ -553,7 +553,7 @@ See [Security Specification](security_spec.md) for the detailed implementation p
 
 **Assigned files:** `src/views/`, `src/ui/`, `src/styles/`, `src/app.js`, `src/main.js`, `index.html`, `public/`.
 
-### Member 03 — Backend, authentication and security
+### Member 03 — Najmul Islam: Backend, authentication and security
 
 **Branch:** `backend-auth`
 
@@ -562,9 +562,9 @@ See [Security Specification](security_spec.md) for the detailed implementation p
 - Validate evidence handling, role restrictions, case assignments and privileged operations.
 - Review the security specification and coordinate database/API contract changes.
 
-**Assigned files:** `server.ts`, `src/server/api.ts`, `src/server/emailDelivery.mjs`, `src/server/googleOAuthDiagnostics.mjs`, `security_spec.md`.
+**Assigned files:** `server.ts`, `src/server/api.ts`, `src/server/emailDelivery.mjs`, `src/server/googleOAuthDiagnostics.mjs`, `security_spec.md`, `scripts/csrfServer.test.mjs`, `scripts/emailDelivery.test.mjs`, `scripts/googleOAuthDiagnostics.test.mjs`.
 
-### Member 04 — API client, state, testing and documentation
+### Member 04 — Shahadat Hossain: API client, state, testing and documentation
 
 **Branch:** `api-testing`
 
@@ -572,9 +572,9 @@ See [Security Specification](security_spec.md) for the detailed implementation p
 - Maintain reference data and client/server integration behavior.
 - Run and improve focused tests, record actual acceptance-test outcomes, and maintain the README.
 
-**Assigned files:** `src/api/`, `src/state/`, `src/data/`, `scripts/*.test.mjs`, `README.md`.
+**Assigned files:** `src/api/`, `src/state/`, `src/data/`, `scripts/csrfClient.test.mjs`, `README.md`.
 
-Shared build configuration (`package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`) should be changed only with team coordination. File assignments describe ownership for review and future work, not proof that a member originally authored those files.
+Member 01 maintains build configuration (`package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`); changes require team coordination. File assignments describe ownership for review and future work, not proof that a member originally authored those files.
 
 ### GitHub collaboration workflow
 
