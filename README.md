@@ -46,7 +46,7 @@ The application uses **MySQL as its only application data store**, including use
 | --- | --- |
 | Live website | [Open JusticeHammer-BD](https://justicehammer-bd-production.up.railway.app) |
 | Database health endpoint | [API health](https://justicehammer-bd-production.up.railway.app/api/health) |
-| Source repository | [GitHub](https://github.com/samiul242-50-049-star/JusticeHammer-BD) |
+
 
 The website can be accessed without a local MySQL installation or SSH tunnel. A Railway tunnel is needed only when connecting a local database client to the private hosted database. Availability depends on the active hosting service and its configuration. Repository access requires authorization while the repository is private.
 
