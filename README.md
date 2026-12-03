@@ -527,10 +527,10 @@ See [Security Specification](security_spec.md) for the detailed implementation p
 
 | Member | Student name | Student ID | GitHub username | Assigned responsibility |
 | --- | --- | --- | --- | --- |
-| 01 | Md Samiul Haque | [Student ID] | [GitHub username] | Database design, MySQL and deployment |
-| 02 | Tanzim Ahamed | [Student ID] | [GitHub username] | Frontend and user interface |
-| 03 | Najmul Islam | [Student ID] | [GitHub username] | Backend, authentication and security |
-| 04 | Shahadat Hossain | [Student ID] | [GitHub username] | API client, state management, testing and documentation |
+| 01 | Md Samiul Haque | [242-50-049] | [https://github.com/samiulzj-maker] | Database design, MySQL and deployment |
+| 02 | Tanzim Ahamed | [242-50-036] | [https://github.com/tanzimahamed] | Frontend and user interface |
+| 03 | Najmul Islam | [242-50-037] | [GitHub username] | Backend, authentication and security |
+| 04 | Shahadat Hossain | [242-50-034] | [GitHub username] | API client, state management, testing and documentation |
 
 ### Member 01 — Md Samiul Haque: Database and deployment
 
