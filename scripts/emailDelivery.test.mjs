@@ -7,7 +7,7 @@ import {
   getEmailProvider,
   getSafeEmailErrorCode,
   isEmailDeliveryConfigured
-} from '../src/server/emailDelivery.mjs';
+} from '../src/server/emailDelivery.mjs'; 
 
 const message = {
   to: 'recipient@example.test',
