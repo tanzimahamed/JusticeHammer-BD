@@ -5,7 +5,7 @@
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-635bff)](https://justicehammer-bd-production.up.railway.app)
 ![Database](https://img.shields.io/badge/Database-MySQL%208%2B-4479a1)
 ![Backend](https://img.shields.io/badge/Backend-Express.js-222222)
-![Frontend](https://img.shields.io/badge/Frontend-Vite%20%2B%20Bootstrap-7952b3)
+![Frontend](https://img.shields.io/badge/Frontend-Vite%20%2B%20Bootstrap-7952b3) 
 
 JusticeHammer-BD is a web-based complaint and case management platform designed for an academic Database Management Systems project in Bangladesh. It connects litigants, lawyers, officials and an administrator through a central relational database. Users can submit complaints, provide evidence, track case progress, communicate with authorized participants and rate lawyers after a case is solved.
 
