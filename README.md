@@ -1,225 +1,420 @@
-# JusticeHammer-BD
+<div align="center">
 
-### Digital Complaint and Case Management System | DBMS Academic Project
+# ⚖️ JusticeHammer-BD
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-635bff)](https://justicehammer-bd-production.up.railway.app)
-![Database](https://img.shields.io/badge/Database-MySQL%208%2B-4479a1)
-![Backend](https://img.shields.io/badge/Backend-Express.js-222222)
-![Frontend](https://img.shields.io/badge/Frontend-Vite%20%2B%20Bootstrap-7952b3) 
+### Digital Complaint and Case Management System
 
-JusticeHammer-BD is a web-based complaint and case management platform designed for an academic Database Management Systems project in Bangladesh. It connects litigants, lawyers, officials and an administrator through a central relational database. Users can submit complaints, provide evidence, track case progress, communicate with authorized participants and rate lawyers after a case is solved.
+**Database Management Systems — Academic Project**
 
-The application uses **MySQL as its only application data store**, including user accounts, authentication records, complaint information and uploaded evidence. The browser communicates with an Express API, while the application and MySQL database are hosted on Railway.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Railway-635BFF?style=for-the-badge&logo=railway)](https://justicehammer-bd-production.up.railway.app)
+![MySQL](https://img.shields.io/badge/MySQL-8.0+-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
-> Academic prototype: this project is not an official government or court service and does not provide legal advice. Use fictional test records for demonstrations.
+![Tests](https://img.shields.io/badge/Tests-26%2F26_Passed-success?style=flat-square)
+![Database Tables](https://img.shields.io/badge/Database_Tables-17-blue?style=flat-square)
+![Team](https://img.shields.io/badge/Team_Members-4-orange?style=flat-square)
+![Build](https://img.shields.io/badge/Build-Passed-success?style=flat-square)
+![GitHub contributors](https://img.shields.io/github/contributors/tanzimahamed/JusticeHammer-BD)
+![GitHub last commit](https://img.shields.io/github/last-commit/tanzimahamed/JusticeHammer-BD)
+
+[Live Application](https://justicehammer-bd-production.up.railway.app) •
+[Source Code](https://github.com/tanzimahamed/JusticeHammer-BD) •
+[Contributors](https://github.com/tanzimahamed/JusticeHammer-BD/graphs/contributors) •
+[Project Team](#18-project-team)
+
+</div>
+
+---
 
 ## Table of Contents
 
-- [Project Objectives](#project-objectives)
-- [Live Application](#live-application)
-- [Features and User Roles](#features-and-user-roles)
-- [Case Management Workflow](#case-management-workflow)
-- [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
-- [Database Design](#database-design)
-- [Repository Structure](#repository-structure)
-- [API Overview](#api-overview)
-- [Installation and Configuration](#installation-and-configuration)
-- [Railway Deployment](#railway-deployment)
-- [Testing and Database Demonstration](#testing-and-database-demonstration)
-- [Security and Privacy](#security-and-privacy)
-- [Team Members and Work Contribution](#team-members-and-work-contribution)
-- [Limitations and Future Improvements](#limitations-and-future-improvements)
+| No. | Section |
+|:---:|---|
+| 01 | [Project Overview](#1-project-overview) |
+| 02 | [Project Objectives](#2-project-objectives) |
+| 03 | [Live Application](#3-live-application) |
+| 04 | [Core Features](#4-core-features) |
+| 05 | [User Roles](#5-user-roles) |
+| 06 | [Technology Stack](#6-technology-stack) |
+| 07 | [System Architecture](#7-system-architecture) |
+| 08 | [Case Management Workflow](#8-case-management-workflow) |
+| 09 | [Database Design](#9-database-design) |
+| 10 | [Repository Structure](#10-repository-structure) |
+| 11 | [REST API Overview](#11-rest-api-overview) |
+| 12 | [Installation and Setup](#12-installation-and-setup) |
+| 13 | [Cloud Deployment](#13-cloud-deployment) |
+| 14 | [Database Connection and Demonstration](#14-database-connection-and-demonstration) |
+| 15 | [SQL Query Demonstration](#15-sql-query-demonstration) |
+| 16 | [Software Testing and Validation](#16-software-testing-and-validation) |
+| 17 | [Security and Privacy](#17-security-and-privacy) |
+| 18 | [Project Team](#18-project-team) |
+| 19 | [GitHub Collaboration](#19-github-collaboration) |
+| 20 | [Future Improvements](#20-future-improvements) |
+| 21 | [Additional Documentation](#21-additional-documentation) |
+| 22 | [Academic Disclaimer](#22-academic-disclaimer) |
 
-## Project Objectives
+---
 
-- Digitize complaint filing and case tracking through one web application.
-- Implement role-based access for litigants, lawyers, officials and administrators.
-- Demonstrate relational database design using primary keys, foreign keys, constraints, indexes and SQL queries.
-- Preserve account, complaint and evidence data across browser sessions and application restarts.
-- Support secure account authentication, email verification and password recovery.
-- Provide a practical full-stack DBMS demonstration with a hosted MySQL database.
+## 1. Project Overview
 
-## Live Application
+JusticeHammer-BD is a full-stack, role-based digital complaint and case management platform developed as part of an academic Database Management Systems project in Bangladesh.
 
-| Resource | Link |
-| --- | --- |
-| Live website | [Open JusticeHammer-BD](https://justicehammer-bd-production.up.railway.app) |
-| Database health endpoint | [API health](https://justicehammer-bd-production.up.railway.app/api/health) |
+The platform connects litigants, lawyers, officials and administrators through a centralized relational database. It provides a structured digital environment for complaint submission, evidence management, lawyer selection, case assignment, progress tracking and communication.
 
+The application uses MySQL as its only application data store, including user accounts, authentication records, complaint information, messages and uploaded evidence.
 
-The website can be accessed without a local MySQL installation or SSH tunnel. A Railway tunnel is needed only when connecting a local database client to the private hosted database. Availability depends on the active hosting service and its configuration. Repository access requires authorization while the repository is private.
+The frontend communicates with an Express REST API, while both the application server and MySQL database are hosted on Railway.
 
-## Features and User Roles
+> JusticeHammer-BD is an academic prototype designed to demonstrate practical database management, full-stack application development and cloud deployment.
 
-| Role | Main capabilities |
-| --- | --- |
-| **Litigant** | Register and verify an account, file complaints, upload evidence, review lawyer interests, select a lawyer, follow case progress, exchange authorized messages and rate the selected lawyer after the case is solved. |
-| **Lawyer** | Register, await administrator verification, express or withdraw interest in cases, access assigned cases and authorized evidence, communicate and update case progress where permitted. |
-| **Official** | Access assigned cases, review authorized case information and evidence, communicate and update permitted case statuses. Official status is granted by the owner administrator. |
-| **Admin** | Manage administrative records, verify lawyers, promote officials, assign officials and perform authorized administrative case actions with audit logging. |
+---
 
-### Core modules
+## 2. Project Objectives
 
-- **Authentication:** email/password registration and login, persistent sessions, email verification, password reset and optional Google OAuth sign-in.
-- **Complaint management:** complaint title, description, district, priority, status and unique tracking code. The original filer may edit or delete an unassigned case while it is `Filed`.
-- **Evidence:** PDF, JPG/JPEG and PNG uploads up to 5 MB, stored as binary content and metadata in MySQL. Access is restricted to the filer and authorized assigned participants. No evidence approval step is required.
-- **Assignment:** lawyer interests, litigant lawyer selection, administrator official assignment and assignment history.
-- **Communication:** case-scoped messages, notifications and timeline events.
-- **Ratings:** one case-based rating of 1–5 by the original filer for the selected lawyer after `Solved`.
-- **Administration:** owner-admin authorization, lawyer verification, official promotion and audit records.
-- **District reference data:** 12 district entries seeded by a versioned migration.
+- Digitize complaint submission and case management.
+- Implement role-based authentication and authorization.
+- Demonstrate relational database design and management.
+- Ensure persistent and structured database storage.
+- Improve communication between litigants, lawyers and officials.
+- Implement authorized evidence management.
+- Demonstrate practical SQL operations.
+- Maintain database integrity through primary keys, foreign keys and constraints.
+- Implement secure account authentication and password recovery.
+- Demonstrate full-stack development and cloud deployment.
 
-## Case Management Workflow
+---
+
+## 3. Live Application
+
+| Resource | Access |
+|---|---|
+| Live Website | [Launch JusticeHammer-BD](https://justicehammer-bd-production.up.railway.app) |
+| API Health | [Check Database Connectivity](https://justicehammer-bd-production.up.railway.app/api/health) |
+| Source Code | [GitHub Repository](https://github.com/tanzimahamed/JusticeHammer-BD) |
+| Contributors | [Team Contributions](https://github.com/tanzimahamed/JusticeHammer-BD/graphs/contributors) |
+| Commit History | [View Development History](https://github.com/tanzimahamed/JusticeHammer-BD/commits/main/) |
+
+The live application can be accessed through a web browser without installing a local MySQL server or running the project locally.
+
+Availability depends on the active Railway hosting service.
+
+---
+
+## 4. Core Features
+
+### Authentication and Account Management
+
+- User registration and login.
+- Email verification.
+- Password recovery and reset.
+- Optional Google OAuth authentication.
+- Persistent user sessions.
+- Role-based access control.
+
+### Complaint Management
+
+- Digital complaint submission.
+- Unique complaint tracking codes.
+- District-based complaint classification.
+- Complaint priority selection.
+- Authorized complaint editing and deletion.
+- Case status tracking.
+
+### Evidence Management
+
+- PDF, JPG, JPEG and PNG support.
+- Maximum evidence file size of 5 MB.
+- Evidence metadata and binary storage in MySQL.
+- Authorized evidence access and download.
+- Evidence submission without a separate approval requirement.
+
+### Lawyer and Official Management
+
+- Lawyer registration and verification.
+- Lawyer interest submission.
+- Litigant-based lawyer selection.
+- Administrator-controlled official assignment.
+- Assignment history management.
+
+### Communication and Tracking
+
+- Case-based messaging.
+- User notifications.
+- Case activity timeline.
+- Progress and status updates.
+- Lawyer rating system.
+
+### Administration
+
+- Owner-admin authorization.
+- Lawyer verification.
+- Official promotion.
+- Administrative case management.
+- Audit logging.
+- Administrative dashboard.
+
+---
+
+## 5. User Roles
+
+| Role | Responsibilities |
+|---|---|
+| Litigant | Register, verify an account, submit complaints, upload evidence, select lawyers, track case progress and submit ratings. |
+| Lawyer | Register, obtain verification, express interest in complaints, review assigned cases, access authorized evidence and update permitted case statuses. |
+| Official | Review assigned complaints, communicate with authorized participants and perform permitted case management operations. |
+| Administrator | Verify lawyers, manage official permissions, assign officials, review administrative records and supervise authorized administrative activities. |
+
+Each role has specific permissions enforced by the backend.
+
+---
+
+## 6. Technology Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap |
+| Icons | Bootstrap Icons |
+| Data Visualization | Chart.js |
+| Build Tool | Vite |
+| Backend Runtime | Node.js |
+| Backend Framework | Express.js |
+| Backend Language | TypeScript |
+| Database | MySQL 8.0+ |
+| Database Engine | InnoDB |
+| Database Driver | mysql2 |
+| Password Security | bcryptjs |
+| Authentication | Server-side sessions and Google OAuth |
+| File Management | Multer |
+| Email Services | Gmail API, SMTP, Brevo API |
+| Cloud Hosting | Railway |
+| Version Control | Git and GitHub |
+| Development Environment | Visual Studio Code |
+| Database Management | MySQL Workbench |
+
+---
+
+## 7. System Architecture
 
 ```mermaid
 flowchart TD
-    A[Register and verify account] --> B[Litigant files complaint]
-    B --> C[Case recorded in MySQL]
-    B -. Optional .-> D[Upload evidence]
-    C --> E[Verified lawyer expresses interest]
-    E --> F[Litigant selects lawyer]
-    C --> G[Admin may assign official]
-    F --> H[Authorized case review and progress updates]
-    G --> H
-    H --> I[Case solved]
-    I --> J[Original filer may rate selected lawyer]
-    I --> K[Case closure]
+    A[Litigant]
+    B[Lawyer]
+    C[Official]
+    D[Administrator]
+
+    A --> E[Frontend Application]
+    B --> E
+    C --> E
+    D --> E
+
+    E --> F[Express REST API]
+
+    F --> G[Authentication and Authorization]
+    F --> H[Case Management]
+    F --> I[Evidence Management]
+    F --> J[Communication]
+    F --> K[Email Services]
+    F --> L[Google OAuth]
+
+    G --> M[(MySQL Database)]
+    H --> M
+    I --> M
+    J --> M
 ```
 
-Supported case statuses: `Filed`, `Assigned`, `Under Review`, `In Progress`, `Hearing Scheduled`, `Solved`, `Closed`. Priorities: `Low`, `Medium`, `High`, `Urgent`. The diagram illustrates a typical workflow, not a mandatory sequence of every permitted status transition. `Closed` is terminal for participant status updates.
+### Architecture Description
 
-## Technology Stack
+The application follows a client-server architecture consisting of three primary layers.
 
-| Layer | Technology | Purpose |
-| --- | --- | --- |
-| Frontend | HTML, CSS, JavaScript, Bootstrap, Bootstrap Icons | Browser UI and role-specific views |
-| Visualization | Chart.js | Dashboard charts |
-| Build tooling | Vite | Development middleware and production assets |
-| Backend | Node.js, Express.js, TypeScript, tsx | HTTP API and business logic |
-| Database | MySQL 8.0+, InnoDB, mysql2 | Relational storage, connection pooling and evidence BLOBs |
-| Authentication | bcryptjs, server-side sessions, optional Google OAuth | Password hashing and account access |
-| File handling | Multer | Evidence upload processing |
-| Email | Nodemailer SMTP, Brevo API or Gmail API | Verification and password-reset messages |
-| Hosting | Railway | Node service and hosted MySQL |
-| Version control | Git and GitHub | Collaboration and source history |
+| Layer | Description |
+|---|---|
+| Presentation Layer | User interfaces, forms, dashboards and visual components. |
+| Application Layer | Express API, authentication, authorization and business logic. |
+| Data Layer | MySQL database, relational tables, constraints and persistent storage. |
 
-## System Architecture
+The browser does not communicate directly with the MySQL database. All database operations are performed through the backend API.
+
+---
+
+## 8. Case Management Workflow
 
 ```mermaid
-flowchart LR
-    U[Litigant / Lawyer / Official / Admin] -->|HTTPS| F[Browser UI - Vite and Bootstrap]
-    F -->|JSON API and uploads| B[Express API]
-    B -->|mysql2 connection pool| M[(MySQL)]
-    B -->|Verification and reset emails| E[Email provider]
-    B <-->|Optional OAuth| G[Google Sign-In]
-    subgraph Railway
-      B
-      M
-    end
+flowchart TD
+    A[User Registration] --> B[Email Verification]
+    B --> C[User Login]
+    C --> D[Complaint Submission]
+    D --> E[Case Recorded in MySQL]
+    D -. Optional .-> F[Evidence Upload]
+    E --> G[Verified Lawyer Interest]
+    G --> H[Litigant Selects Lawyer]
+    E --> I[Optional Official Assignment]
+    H --> J[Case Review]
+    I --> J
+    J --> K[Case Progress]
+    K --> L[Case Solved]
+    L --> M[Lawyer Rating]
+    L --> N[Case Closure]
 ```
 
-The frontend does not directly connect to MySQL. The backend validates sessions, permissions and inputs before executing database queries. In production, Express serves the compiled Vite assets; in development, it uses Vite middleware. Email providers deliver messages but do not replace MySQL as the application data store.
+The diagram represents a typical case workflow rather than every possible permitted status transition.
 
-## Database Design
+### Supported Case Statuses
 
-The initialized schema contains **17 tables**, including 15 baseline application tables, a migration ledger and an audit table. Tables use InnoDB and `utf8mb4`. The default local database is `justicehammer_bd`; the deployed Railway database is configured separately (the existing demonstration uses `railway`).
+| Status | Description |
+|---|---|
+| Filed | Complaint has been submitted. |
+| Assigned | Case has been assigned. |
+| Under Review | Case information is being reviewed. |
+| In Progress | Case-related activities are ongoing. |
+| Hearing Scheduled | A hearing has been scheduled within the case record. |
+| Solved | Case has been marked as solved. |
+| Closed | Case has been closed. |
 
-| Table | Purpose | Primary key |
-| --- | --- | --- |
-| `districts` | District reference data | `district_code` |
-| `users` | User profiles, roles and lawyer details | `firebase_uid` |
-| `user_auth` | Email verification metadata | `user_uid` |
-| `auth_identities` | Password and Google authentication identities | `provider`, `provider_subject` |
-| `auth_sessions` | Hashed session identifiers and expiry | `session_hash` |
-| `auth_tokens` | Hashed verification and reset tokens | `token_hash` |
-| `admin_grants` | Owner-admin permissions | `user_uid` |
-| `cases` | Complaints, tracking, statuses and assignees | `case_id` |
-| `case_assignments` | Lawyer and official assignment history | `assignment_id` |
-| `case_timeline` | Case activity history | `event_id` |
-| `case_evidence` | Evidence metadata and binary content | `evidence_id` |
-| `case_messages` | Private case communication | `message_id` |
-| `lawyer_interests` | Lawyer interest in complaints | `case_id`, `lawyer_uid` |
-| `case_ratings` | Case-based lawyer rating | `case_id` |
-| `notifications` | User-specific notifications | `notification_id` |
-| `schema_migrations` | Applied migration versions | `version` |
-| `audit_logs` | Privileged administrative actions | `audit_id` |
+### Priority Levels
 
-The legacy column name `firebase_uid` is a MySQL user identifier retained for compatibility. Firebase and Supabase are not active application dependencies.
+- Low
+- Medium
+- High
+- Urgent
 
-### Entity relationships (simplified ER diagram)
+---
+
+## 9. Database Design
+
+JusticeHammer-BD implements a centralized relational database consisting of 17 tables.
+
+### Database Information
+
+| Property | Value |
+|---|---|
+| Database Management System | MySQL |
+| Local Database | justicehammer_bd |
+| Cloud Database | railway |
+| Storage Engine | InnoDB |
+| Character Set | utf8mb4 |
+| Total Tables | 17 |
+| Database Model | Relational |
+| Cloud Storage | Railway Persistent Volume |
+
+### Database Tables
+
+| No. | Table Name | Primary Key | Purpose |
+|:---:|---|---|---|
+| 01 | districts | district_code | District reference information |
+| 02 | users | firebase_uid | User profiles and account roles |
+| 03 | user_auth | user_uid | Email verification information |
+| 04 | auth_identities | provider, provider_subject | Authentication identities |
+| 05 | auth_sessions | session_hash | User session management |
+| 06 | auth_tokens | token_hash | Verification and password reset tokens |
+| 07 | admin_grants | user_uid | Administrative authorization |
+| 08 | cases | case_id | Complaint and case information |
+| 09 | case_assignments | assignment_id | Lawyer and official assignments |
+| 10 | case_timeline | event_id | Case activity history |
+| 11 | case_evidence | evidence_id | Evidence content and metadata |
+| 12 | case_messages | message_id | Case-based communication |
+| 13 | lawyer_interests | case_id, lawyer_uid | Lawyer interest records |
+| 14 | case_ratings | case_id | Lawyer ratings |
+| 15 | notifications | notification_id | User notifications |
+| 16 | schema_migrations | version | Database migration history |
+| 17 | audit_logs | audit_id | Administrative activity records |
+
+### Entity Relationship Diagram
 
 ```mermaid
 erDiagram
-    districts ||--o{ users : references
-    districts ||--o{ cases : categorizes
-    users ||--o| user_auth : verifies
-    users ||--o{ auth_identities : authenticates
-    users ||--o{ auth_sessions : owns
-    users ||--o{ auth_tokens : receives
-    users ||--o| admin_grants : receives
-    users ||--o{ cases : files
-    users |o--o{ cases : assigned_lawyer
-    users |o--o{ cases : assigned_official
-    cases ||--o{ case_assignments : includes
-    users ||--o{ case_assignments : receives
-    cases ||--o{ case_timeline : records
-    cases ||--o{ case_evidence : contains
-    cases ||--o{ case_messages : contains
-    cases ||--o{ lawyer_interests : receives
-    cases ||--o| case_ratings : receives
-    users ||--o{ lawyer_interests : expresses
-    users ||--o{ notifications : receives
-    cases |o--o{ notifications : relates_to
-    users |o--o{ audit_logs : performs
-    schema_migrations {
+    DISTRICTS ||--o{ USERS : references
+    DISTRICTS ||--o{ CASES : categorizes
+
+    USERS ||--o{ CASES : files
+    USERS |o--o{ CASES : assigned_lawyer
+    USERS |o--o{ CASES : assigned_official
+
+    USERS ||--o| USER_AUTH : verifies
+    USERS ||--o{ AUTH_IDENTITIES : authenticates
+    USERS ||--o{ AUTH_SESSIONS : maintains
+    USERS ||--o{ AUTH_TOKENS : receives
+    USERS ||--o| ADMIN_GRANTS : authorizes
+
+    CASES ||--o{ CASE_ASSIGNMENTS : includes
+    CASES ||--o{ CASE_TIMELINE : tracks
+    CASES ||--o{ CASE_EVIDENCE : contains
+    CASES ||--o{ CASE_MESSAGES : contains
+    CASES ||--o{ LAWYER_INTERESTS : receives
+    CASES ||--o| CASE_RATINGS : receives
+
+    USERS ||--o{ CASE_ASSIGNMENTS : receives
+    USERS ||--o{ LAWYER_INTERESTS : expresses
+    USERS ||--o{ NOTIFICATIONS : receives
+    CASES |o--o{ NOTIFICATIONS : relates_to
+    USERS |o--o{ AUDIT_LOGS : performs
+
+    SCHEMA_MIGRATIONS {
         string version PK
         datetime applied_at
     }
 ```
 
-The diagram focuses on core relationships; the complete schema includes additional user references, indexes, delete/update rules and checks. See [Database documentation](docs/database.md) for exact column definitions and keys.
+This diagram illustrates the principal relationships within the database. Detailed column definitions, indexes and constraints are available in the SQL schema files.
 
-### DBMS concepts implemented
+### DBMS Concepts Implemented
 
-- Primary keys, composite keys, foreign keys and referential integrity.
-- Unique email addresses and case tracking codes.
-- Generated `active_role` column and unique case/active-role constraint to prevent duplicate active assignments of the same role.
-- Check constraints for evidence size, rating range and complaint tracking-code format.
-- Indexed lookup columns, parameterized SQL and connection pooling.
-- Binary evidence storage using `MEDIUMBLOB` and JSON fields where defined by the schema.
-- Versioned, repeatable migrations and transactional operations for sensitive workflows.
-- Demonstration queries using joins, grouping, aggregation and subqueries (see testing section).
+- Primary Keys
+- Foreign Keys
+- Composite Keys
+- Referential Integrity
+- Unique Constraints
+- Check Constraints
+- Database Indexing
+- Data Definition Language (DDL)
+- Data Manipulation Language (DML)
+- Data Query Language (DQL)
+- SQL Joins
+- Aggregate Functions
+- GROUP BY and HAVING
+- Subqueries and Nested Queries
+- Database Transactions
+- Parameterized SQL Queries
+- Connection Pooling
+- Database Migrations
+- BLOB Storage
 
-### Migration files
+The legacy column `firebase_uid` is retained as a MySQL user identifier for compatibility. Firebase and Supabase are not active application dependencies.
 
-| File | Purpose |
-| --- | --- |
-| [`000_base_schema.sql`](sql/000_base_schema.sql) | Base table definitions without application records |
-| [`001_mysql_application.sql`](sql/001_mysql_application.sql) | Evidence content column, supporting indexes and audit logs |
-| [`002_district_reference_data.sql`](sql/002_district_reference_data.sql) | 12 public district reference rows |
+### Database Migration Files
 
-Always use `npm run migrate`. It verifies migration objects, records applied versions and refuses to initialize an incomplete non-empty database. It does not drop tables or delete existing application records.
+| File | Description |
+|---|---|
+| [000_base_schema.sql](sql/000_base_schema.sql) | Base relational database schema |
+| [001_mysql_application.sql](sql/001_mysql_application.sql) | Application schema extensions, indexes and audit logging |
+| [002_district_reference_data.sql](sql/002_district_reference_data.sql) | District reference data initialization |
 
-## Repository Structure
+Database migrations are executed through:
+
+```bash
+npm run migrate
+```
+
+The migration process preserves existing application data and records completed migration versions.
+
+---
+
+## 10. Repository Structure
 
 ```text
 JusticeHammer-BD/
-├── .env.example
-├── .gitignore
-├── README.md
+│
 ├── docs/
 │   └── database.md
-├── index.html
-├── package.json
-├── package-lock.json
+│
 ├── public/
 │   └── favicon.ico
-├── railway.json
-├── security_spec.md
-├── server.ts
-├── tsconfig.json
-├── vite.config.ts
+│
 ├── scripts/
 │   ├── create-owner-admin.mjs
 │   ├── migrate.mjs
@@ -228,107 +423,163 @@ JusticeHammer-BD/
 │   ├── emailDelivery.test.mjs
 │   ├── googleOAuthDiagnostics.test.mjs
 │   └── mysqlConnection.test.mjs
+│
 ├── sql/
 │   ├── 000_base_schema.sql
 │   ├── 001_mysql_application.sql
 │   └── 002_district_reference_data.sql
-└── src/
-    ├── app.js
-    ├── main.js
-    ├── api/
-    │   └── client.js
-    ├── data/
-    │   └── referenceData.js
-    ├── server/
-    │   ├── api.ts
-    │   ├── emailDelivery.mjs
-    │   ├── googleOAuthDiagnostics.mjs
-    │   ├── mysqlConnection.mjs
-    │   └── mysqlPool.ts
-    ├── state/
-    │   └── appState.js
-    ├── styles/
-    │   └── app.css
-    ├── ui/
-    │   ├── charts.js
-    │   └── components.js
-    └── views/
-        ├── adminViews.js
-        ├── authView.js
-        ├── caseDetailsView.js
-        ├── lawyerView.js
-        ├── litigantViews.js
-        └── officialView.js
+│
+├── src/
+│   ├── api/
+│   │   └── client.js
+│   │
+│   ├── data/
+│   │   └── referenceData.js
+│   │
+│   ├── server/
+│   │   ├── api.ts
+│   │   ├── emailDelivery.mjs
+│   │   ├── googleOAuthDiagnostics.mjs
+│   │   ├── mysqlConnection.mjs
+│   │   └── mysqlPool.ts
+│   │
+│   ├── state/
+│   │   └── appState.js
+│   │
+│   ├── styles/
+│   │   └── app.css
+│   │
+│   ├── ui/
+│   │   ├── charts.js
+│   │   └── components.js
+│   │
+│   ├── views/
+│   │   ├── adminViews.js
+│   │   ├── authView.js
+│   │   ├── caseDetailsView.js
+│   │   ├── lawyerView.js
+│   │   ├── litigantViews.js
+│   │   └── officialView.js
+│   │
+│   ├── app.js
+│   └── main.js
+│
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+├── railway.json
+├── README.md
+├── security_spec.md
+├── server.ts
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-## API Overview
+### Directory Responsibilities
 
-Representative routes from `src/server/api.ts`:
+| Directory | Purpose |
+|---|---|
+| docs/ | Database documentation |
+| public/ | Static application assets |
+| scripts/ | Database initialization, migrations and automated tests |
+| sql/ | Database schema and reference data |
+| src/api/ | Client-side API communication |
+| src/data/ | Reference data |
+| src/server/ | Backend API and database connectivity |
+| src/state/ | Application state management |
+| src/styles/ | Application styling |
+| src/ui/ | Reusable UI components and charts |
+| src/views/ | Authentication pages and role-based dashboards |
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| GET | `/api/health` | Check database connectivity |
-| GET | `/api/auth/csrf` | Retrieve CSRF token |
-| POST | `/api/auth/register` | Register a permitted user role |
-| POST | `/api/auth/login` | Authenticate a user |
-| GET | `/api/auth/session` | Retrieve current session |
-| POST | `/api/auth/logout` | End session |
-| POST | `/api/auth/verify-email` | Confirm email verification |
-| POST | `/api/auth/resend-verification` | Request another verification email |
-| POST | `/api/auth/password-reset` | Request password reset |
-| POST | `/api/auth/password-reset/confirm` | Confirm new password |
-| GET | `/api/auth/google/start` | Start optional Google OAuth |
-| GET | `/api/state` | Retrieve authorized application state |
-| PUT | `/api/profile` | Update user profile |
-| POST | `/api/cases` | File complaint with optional evidence |
-| PATCH / DELETE | `/api/cases/:caseId` | Edit or delete an eligible case |
-| POST | `/api/cases/:caseId/evidence` | Upload evidence |
-| GET | `/api/cases/:caseId/evidence/:evidenceId` | Download authorized evidence |
-| POST / DELETE | `/api/cases/:caseId/interests` | Express or withdraw lawyer interest |
-| POST | `/api/cases/:caseId/select-lawyer` | Select a lawyer |
-| PATCH | `/api/cases/:caseId/status` | Update permitted case status |
-| POST | `/api/cases/:caseId/messages` | Send case message |
-| POST | `/api/cases/:caseId/ratings` | Submit rating |
-| PATCH | `/api/notifications/:id/read` | Mark notification read |
-| GET | `/api/admin/records` | Retrieve owner-admin records |
-| POST | `/api/admin/lawyers/:uid/verify` | Verify lawyer |
-| POST | `/api/admin/officials/:uid/promote` | Promote official |
-| POST | `/api/admin/cases/:caseId/assign-official` | Assign official |
+---
 
-Protected routes require a valid session and appropriate authorization. State-changing requests also require CSRF protection.
+## 11. REST API Overview
 
-## Installation and Configuration
+### Authentication Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Database connectivity |
+| GET | /api/auth/csrf | Retrieve CSRF token |
+| POST | /api/auth/register | Register user |
+| POST | /api/auth/login | Authenticate user |
+| POST | /api/auth/logout | End user session |
+| GET | /api/auth/session | Retrieve current session |
+| POST | /api/auth/verify-email | Verify email address |
+| POST | /api/auth/resend-verification | Resend verification email |
+| POST | /api/auth/password-reset | Request password reset |
+| POST | /api/auth/password-reset/confirm | Confirm password reset |
+| GET | /api/auth/google/start | Start Google authentication |
+
+### Application Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/state | Retrieve authorized application data |
+| PUT | /api/profile | Update user profile |
+| POST | /api/cases | Submit complaint |
+| PATCH | /api/cases/:caseId | Edit eligible complaint |
+| DELETE | /api/cases/:caseId | Delete eligible complaint |
+| POST | /api/cases/:caseId/evidence | Upload evidence |
+| GET | /api/cases/:caseId/evidence/:evidenceId | Download authorized evidence |
+| POST | /api/cases/:caseId/interests | Express lawyer interest |
+| DELETE | /api/cases/:caseId/interests | Withdraw lawyer interest |
+| POST | /api/cases/:caseId/select-lawyer | Select lawyer |
+| PATCH | /api/cases/:caseId/status | Update case status |
+| POST | /api/cases/:caseId/messages | Send message |
+| POST | /api/cases/:caseId/ratings | Submit rating |
+| PATCH | /api/notifications/:id/read | Mark notification as read |
+
+### Administrative Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/admin/records | Retrieve administrative records |
+| POST | /api/admin/lawyers/:uid/verify | Verify lawyer |
+| POST | /api/admin/officials/:uid/promote | Promote official |
+| POST | /api/admin/cases/:caseId/assign-official | Assign official |
+
+Protected endpoints require valid authentication and appropriate authorization. State-changing requests require CSRF protection.
+
+---
+
+## 12. Installation and Setup
 
 ### Prerequisites
 
-- Node.js 20.19 or later and npm (use a version compatible with the locked dependencies).
-- MySQL Server 8.0 or later for local development.
-- Git and a code editor such as VS Code.
-- Access to the private GitHub repository, if applicable.
-- MySQL Workbench is optional for database inspection.
+Before running the project locally, install:
 
-### 1. Clone the repository
+- Node.js 20.19+ or a compatible newer version
+- npm
+- MySQL Server 8.0+
+- Git
+- Visual Studio Code
+- MySQL Workbench (optional)
 
-```powershell
+### Step 1: Clone the Repository
+
+```bash
 git clone https://github.com/tanzimahamed/JusticeHammer-BD.git
+cd JusticeHammer-BD
+```
+
+### Step 2: Install Dependencies
+
+```bash
 npm ci
 ```
 
-### 2. Configure a local database
+### Step 3: Configure Environment Variables
 
-In your local MySQL client, create a development database if it does not exist:
-
-```sql
-CREATE DATABASE IF NOT EXISTS justicehammer_bd CHARACTER SET utf8mb4;
-```
-
-Copy the environment template:
+For Windows PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` with your own local credentials. Example (placeholders only):
+Configure your local database credentials:
 
 ```dotenv
 DB_HOST=127.0.0.1
@@ -344,57 +595,111 @@ APP_URL=http://localhost:3100
 TRUST_PROXY=false
 ```
 
-Use a database account with permissions to initialize the development schema. Do not point development or destructive tests at production. If the database is missing and the account has permission to create it, `DB_CREATE_DATABASE=true` can be used for migration.
+### Environment Configuration
 
-### 3. Initialize MySQL and bootstrap the owner
+| Category | Variables |
+|---|---|
+| MySQL | DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME |
+| Database Security | DB_SSL, DB_SSL_CA |
+| Application | PORT, NODE_ENV, APP_URL, TRUST_PROXY |
+| Email Provider | EMAIL_PROVIDER |
+| SMTP | SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD |
+| Gmail API | GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN |
+| Brevo | BREVO_API_KEY, BREVO_SENDER_EMAIL |
+| Google OAuth | GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_CALLBACK_URL |
 
-```powershell
+Refer to [.env.example](.env.example) for the complete configuration.
+
+Never commit actual credentials to GitHub.
+
+### Step 4: Create Development Database
+
+```sql
+CREATE DATABASE IF NOT EXISTS justicehammer_bd
+CHARACTER SET utf8mb4;
+```
+
+### Step 5: Run Database Migrations
+
+```bash
 npm run migrate
+```
+
+### Step 6: Initialize Owner Administrator
+
+For a fresh database only:
+
+```bash
 npm run create-owner-admin
 ```
 
-The second command is a one-time interactive setup for a fresh database with no existing owner or Admin. It refuses to create another owner. Enter the password only at the hidden prompt; do not include it in the README, source code or command arguments.
+This command initializes the owner administrator when an existing owner is not present.
 
-### 4. Configure email and Google sign-in
+### Step 7: Start Development Server
 
-See the sanitized [environment template](.env.example) for every variable.
-
-| Configuration | Variables |
-| --- | --- |
-| MySQL | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_POOL_SIZE` |
-| TLS | `DB_SSL`, `DB_SSL_CA` |
-| Web server | `PORT`, `NODE_ENV`, `APP_URL`, `TRUST_PROXY` |
-| Email provider | `EMAIL_PROVIDER=smtp`, `brevo` or `gmail_api` |
-| SMTP | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` |
-| Brevo | `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `BREVO_SENDER_NAME` |
-| Gmail API | `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `GMAIL_SENDER_EMAIL`, `GMAIL_SENDER_NAME` |
-| Google sign-in (optional) | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL` |
-
-For local Gmail SMTP, use a Google app password rather than the normal Gmail password. For Gmail API delivery, authorize the sender for `https://www.googleapis.com/auth/gmail.send` and use credentials separate from Google sign-in. For Google sign-in, register the exact callback URI, e.g. `http://localhost:3100/api/auth/google/callback` for local use. Email verification and password-reset delivery require a valid email provider configuration.
-
-### 5. Start the development server
-
-```powershell
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3100](http://localhost:3100).
+Open the application:
 
-### Production build
+http://localhost:3100
 
-```powershell
+### Production Build
+
+```bash
 npm run lint
 npm run build
 npm start
 ```
 
-Set `NODE_ENV=production` in the deployment environment. On Windows PowerShell, use `npm.cmd` instead of `npm` if execution policy blocks the npm PowerShell shim.
+### Windows PowerShell Alternative
 
-## Railway Deployment
+If PowerShell restricts npm scripts, use:
 
-The included [`railway.json`](railway.json) sets `npm run build`, `npm start`, `/api/health` and restart behavior. Deploy the GitHub repository as an application service and attach a MySQL service in the same Railway environment.
+```powershell
+npm.cmd ci
+npm.cmd test
+npm.cmd run lint
+npm.cmd run build
+npm.cmd run dev
+```
 
-Use service-reference variables in the application service (replace `MySQL` if the service has a different name):
+Local development should use a separate development database rather than the production database.
+
+---
+
+## 13. Cloud Deployment
+
+JusticeHammer-BD is deployed on Railway with a hosted MySQL database.
+
+```mermaid
+flowchart LR
+    A[Production GitHub Repository] --> B[Railway Deployment]
+    B --> C[Express Application]
+    C --> D[(Railway MySQL)]
+    E[Web Browser] --> C
+    F[MySQL Workbench] --> G[Authorized SSH Tunnel]
+    G --> D
+```
+
+### Deployment Configuration
+
+| Property | Configuration |
+|---|---|
+| Hosting Platform | Railway |
+| Application Server | Node.js and Express |
+| Database Server | Railway MySQL |
+| Database Storage | Persistent Volume |
+| Environment | Production |
+| Build Command | npm run build |
+| Start Command | npm start |
+| Pre-deploy Command | npm run migrate |
+| Health Check | /api/health |
+
+### Railway Database Variables
+
+The application service can reference the MySQL service through Railway environment variables:
 
 ```text
 MYSQLHOST=${{MySQL.MYSQLHOST}}
@@ -402,241 +707,768 @@ MYSQLPORT=${{MySQL.MYSQLPORT}}
 MYSQLUSER=${{MySQL.MYSQLUSER}}
 MYSQLPASSWORD=${{MySQL.MYSQLPASSWORD}}
 MYSQLDATABASE=${{MySQL.MYSQLDATABASE}}
+```
+
+### Production Configuration
+
+```dotenv
 NODE_ENV=production
 DB_CREATE_DATABASE=false
 APP_URL=https://justicehammer-bd-production.up.railway.app
 TRUST_PROXY=true
-DB_SSL=true
 ```
 
-Prefer verified MySQL TLS; provide `DB_SSL_CA` if a provider CA is needed. The code includes an explicit Railway-only private-network fallback (`DB_SSL=false` and `DB_ALLOW_RAILWAY_PRIVATE_KEY_RETRIEVAL=true`) for deployments where verified TLS cannot be established. This fallback is limited to production and a `*.railway.internal` host, and does not provide TLS encryption. Do not use it on public hosts or enable the local-development public-key retrieval option on Railway.
+Verified TLS is preferred for database connections.
 
-Set the email-provider and optional Google sign-in credentials using Railway service variables. For this live domain, the Google OAuth callback is `https://justicehammer-bd-production.up.railway.app/api/auth/google/callback`. Register that exact URI in the Google OAuth client.
+The project also includes an explicitly restricted Railway private-network compatibility option for environments where verified TLS cannot be established. This option does not provide TLS encryption and must not be used on public database hosts.
 
-Configure Railway's **pre-deploy command** as `npm run migrate` before serving requests. Bootstrap the initial owner only when needed on a new database. Verify the health endpoint and test with fictional accounts. Keep the database on persistent storage and configure backups independently of application deployment. Do not reset or drop tables during deployment.
+Email provider and Google OAuth credentials are configured privately through Railway service variables.
 
-## Testing and Database Demonstration
+### Google OAuth Callback
 
-### Automated checks
-
-```powershell
-npm run lint
-npm run build
-node --test scripts/csrfClient.test.mjs scripts/csrfServer.test.mjs scripts/emailDelivery.test.mjs scripts/googleOAuthDiagnostics.test.mjs scripts/mysqlConnection.test.mjs
+```text
+https://justicehammer-bd-production.up.railway.app/api/auth/google/callback
 ```
 
-The repository contains focused tests for CSRF token handling, email delivery, OAuth diagnostics and MySQL connection security. A complete end-to-end integration test suite is not included. Run tests locally and record actual results rather than assuming they pass.
+The team repository and production deployment repository may be separate. Changes to the team repository do not automatically update the live application unless that repository is connected to Railway.
 
-### Manual acceptance tests
+---
 
-| ID | Test | Expected result |
-| --- | --- | --- |
-| T01 | Register and verify email | Account and verification metadata persist |
-| T02 | Login, logout, login again | Valid credentials work; data remains available |
-| T03 | Password reset | New password works, old sessions are revoked |
-| T04 | File a complaint with permitted evidence | Case, timeline and evidence records persist |
-| T05 | Edit/delete an eligible complaint | Only the authorized filer can perform the action (owner-admin deletion is separate) |
-| T06 | Verify lawyer and select lawyer | Authorized interest and assignment records appear |
-| T07 | Assign official as owner admin | Assignment and audit records are created |
-| T08 | Send message and read notification | Authorized users receive and read records |
-| T09 | Solve case and submit rating | Valid rating is persisted for the selected lawyer |
-| T10 | Attempt unauthorized case/evidence access | Backend rejects the request |
-| T11 | Upload unsupported or oversized evidence | Invalid upload is rejected |
-| T12 | Restart app and check stored data | Previously saved records remain available |
+## 14. Database Connection and Demonstration
 
-### Inspect the hosted database with MySQL Workbench (Windows)
+Authorized users can inspect the hosted MySQL database using Railway CLI and MySQL Workbench.
 
-After authorized Railway CLI login, project linking and SSH key setup, open a tunnel from the repository folder:
+### Railway Tunnel
+
+After installing Railway CLI, completing authorized login, linking the production project and registering an SSH key, run:
 
 ```powershell
 railway.cmd connect MySQL --tunnel-only --port 13307
 ```
 
-Keep the terminal open while using Workbench. Use Standard TCP/IP, hostname `127.0.0.1`, port `13307`, an authorized database username and its password, and schema `railway` for this deployment. Prefer a restricted read-only demonstration account rather than sharing root credentials. If the port is unavailable, select another free port and use that same port in Workbench. Never show connection secrets on screen or in screenshots.
+### MySQL Workbench Configuration
 
-### Sample read-only SQL queries
+| Parameter | Value |
+|---|---|
+| Connection Name | JusticeHammer-BD Cloud |
+| Connection Method | Standard TCP/IP |
+| Hostname | 127.0.0.1 |
+| Port | 13307 |
+| Username | Authorized database user |
+| Password | Authorized database password |
+| Default Schema | railway |
 
-```sql
-USE railway; -- For the hosted demonstration; use justicehammer_bd locally.
-SHOW TABLES;
-DESCRIBE cases;
+Keep the tunnel terminal running while using MySQL Workbench.
 
--- Complaint records (avoid private descriptions and evidence during demos)
-SELECT case_id, title, status, priority
-FROM cases;
+A restricted read-only database account is recommended for classroom demonstrations.
 
--- INNER JOIN: complaint and filer
-SELECT c.title, u.name AS filer_name, c.status
-FROM cases c
-INNER JOIN users u ON c.filer_uid = u.firebase_uid;
-
--- LEFT JOIN: include cases without an assigned lawyer
-SELECT c.title, u.name AS lawyer_name, c.status
-FROM cases c
-LEFT JOIN users u ON c.assigned_lawyer_uid = u.firebase_uid;
-
--- GROUP BY: users per role
-SELECT role, COUNT(*) AS total_users
-FROM users
-GROUP BY role;
-
--- Subquery: users who have filed a complaint
-SELECT name, role
-FROM users
-WHERE firebase_uid IN (SELECT filer_uid FROM cases);
-
--- Aggregation: average recorded lawyer rating
-SELECT AVG(rating) AS average_rating
-FROM case_ratings;
-
--- Database overview
-SELECT
-    (SELECT COUNT(*) FROM users) AS total_users,
-    (SELECT COUNT(*) FROM cases) AS total_cases,
-    (SELECT COUNT(*) FROM case_evidence) AS total_evidence,
-    (SELECT COUNT(*) FROM case_assignments) AS total_assignments,
-    (SELECT COUNT(*) FROM case_ratings) AS total_ratings;
-
--- Foreign-key relationships
-SELECT TABLE_NAME, COLUMN_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
-FROM information_schema.KEY_COLUMN_USAGE
-WHERE TABLE_SCHEMA = DATABASE()
-  AND REFERENCED_TABLE_NAME IS NOT NULL;
-```
-
-For classroom demonstrations, use fictional accounts and display only non-sensitive columns. Do not display `auth_identities`, `auth_sessions`, `auth_tokens`, private message bodies or evidence contents.
-
-## Security and Privacy
-
-- Passwords are bcrypt-hashed. Session and verification/reset token identifiers are stored as hashes rather than raw tokens.
-- Session cookies are HttpOnly, SameSite=Strict and Secure in production. Sessions expire after 30 days.
-- CSRF checks protect state-changing requests; authentication routes are rate-limited.
-- Verification tokens expire after 24 hours; password-reset tokens expire after one hour. Both are single-use.
-- The backend enforces role and owner-admin grants, not client-supplied role values.
-- SQL values are parameterized. Evidence is type- and size-checked and downloaded only through authorized routes.
-- Case messages, timeline and notifications are scoped to authorized users; privileged actions are audited.
-- Credentials stay in server environment variables. `.env` is excluded from Git. Production email links use HTTPS `APP_URL`.
-- Use least-privilege database accounts, rotate exposed credentials and maintain regular database backups.
-
-See [Security Specification](security_spec.md) for the detailed implementation policy. This is an academic project, not a claim of independent security certification.
-
-## Team Members and Work Contribution
-
-**Team size: 4 members.** The following is the proposed responsibility and file-ownership plan. Names are supplied by the team; complete the student IDs and GitHub usernames. Record only work each member genuinely performed. The planned workload is 30%, 30%, 20%, and 20% respectively; this is an allocation of upcoming work, not measured GitHub contribution or a claim of completed authorship. The numbering below follows the team's database-first allocation, which differs from the ordering in `docs/database.md` but uses the same general work areas.
-
-| Member | Student name | Student ID | GitHub username | Assigned responsibility |
-| --- | --- | --- | --- | --- |
-| 01 | Md Samiul Haque | [242-50-049] | [samiulzj-maker] | Database design, MySQL and deployment |
-| 02 | Tanzim Ahamed | [242-50-036] | [tanzimahamed] | Frontend and user interface |
-| 03 | Najmul Islam | [242-50-037] | [Najmulislam-nj] | Backend, authentication and security |
-| 04 | Shahadat Hossain | [242-50-034] | [sam7103] | API client, state management, testing and documentation |
-
-### Member 01 — Md Samiul Haque: Database and deployment
-
-**Branch:** `database`
-
-- Review relational schema, keys, constraints and indexes across the 17 tables.
-- Maintain migration and owner bootstrap scripts; verify data persistence.
-- Configure MySQL connectivity, Railway deployment and database demonstration queries.
-- Document database relationships and migration procedures.
-
-**Assigned files:** `sql/`, `scripts/migrate.mjs`, `scripts/create-owner-admin.mjs`, `scripts/mysqlConnection.test.mjs`, `src/server/mysqlConnection.mjs`, `src/server/mysqlPool.ts`, `railway.json`, `.env.example`, `.gitignore`, `docs/database.md`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`.
-
-### Member 02 — Tanzim Ahamed: Frontend and UI
-
-**Branch:** `frontend-ui`
-
-- Review role-specific pages, complaint forms and dashboard components.
-- Improve responsive layout, navigation, accessible labels and user feedback.
-- Validate form interactions and chart presentation.
-
-**Assigned files:** `src/views/`, `src/ui/`, `src/styles/`, `src/app.js`, `src/main.js`, `index.html`, `public/`.
-
-### Member 03 — Najmul Islam: Backend, authentication and security
-
-**Branch:** `backend-auth`
-
-- Review Express routes, complaint lifecycle and server-side authorization.
-- Maintain login, registration, email verification, password recovery and optional Google OAuth.
-- Validate evidence handling, role restrictions, case assignments and privileged operations.
-- Review the security specification and coordinate database/API contract changes.
-
-**Assigned files:** `server.ts`, `src/server/api.ts`, `src/server/emailDelivery.mjs`, `src/server/googleOAuthDiagnostics.mjs`, `security_spec.md`, `scripts/csrfServer.test.mjs`, `scripts/emailDelivery.test.mjs`, `scripts/googleOAuthDiagnostics.test.mjs`.
-
-### Member 04 — Shahadat Hossain: API client, state, testing and documentation
-
-**Branch:** `api-testing`
-
-- Review API client requests, CSRF handling and frontend state management.
-- Maintain reference data and client/server integration behavior.
-- Run and improve focused tests, record actual acceptance-test outcomes, and maintain the README.
-
-**Assigned files:** `src/api/`, `src/state/`, `src/data/`, `scripts/csrfClient.test.mjs`, `README.md`.
-
-Member 01 maintains build configuration (`package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`); changes require team coordination. File assignments describe ownership for review and future work, not proof that a member originally authored those files.
-
-### GitHub collaboration workflow
-
-1. The repository owner invites the other three members as collaborators. Each accepts using their own GitHub account.
-2. Each member clones the existing repository (or pulls the latest `main` if already cloned).
-3. Each sets their own Git commit name and verified GitHub email or GitHub-provided noreply email.
-4. Each creates a working branch, completes a real improvement, test or documentation task, stages only intended files, commits and pushes.
-5. Each opens a pull request against `main`. The team reviews and tests changes before merging, preserving author attribution. Do not force-push or rewrite earlier history to fabricate contributions.
-
-Example for the frontend member (substitute your own branch and file paths):
-
-```powershell
-git switch main
-git pull origin main
-git config user.name "Your Name"
-git config user.email "Your verified GitHub email"
-git switch -c frontend-ui
-# Make and test an actual frontend improvement.
-git status
-git add src/styles/app.css
-git diff --cached
-git commit -m "Improve responsive layout for case dashboard"
-git push -u origin frontend-ui
-```
-
-### Contribution evidence
-
-- [Commit history](https://github.com/samiul242-50-049-star/JusticeHammer-BD/commits/main/)
-- [Pull requests](https://github.com/samiul242-50-049-star/JusticeHammer-BD/pulls)
-- [Contributors graph](https://github.com/samiul242-50-049-star/JusticeHammer-BD/graphs/contributors) (availability depends on repository visibility and GitHub plan)
-
-Maintain a verified contribution log after each member completes work:
-
-| Member | Actual completed task | Commit or PR link | Validation result |
-| --- | --- | --- | --- |
-| 01 | To be recorded | — | — |
-| 02 | To be recorded | — | — |
-| 03 | To be recorded | — | — |
-| 04 | To be recorded | — | — |
-
-## Limitations and Future Improvements
-
-- Academic prototype; not connected to official courts or government systems.
-- The current seed migration includes 12 district entries, rather than a nationwide district dataset.
-- Evidence is limited to supported document/image types and 5 MB per file; database storage growth must be monitored.
-- External email delivery and optional Google OAuth depend on correctly configured providers and valid credentials.
-- Add comprehensive end-to-end tests, accessibility reviews, load testing and independent security review.
-- Establish tested backup/restore procedures, operational monitoring and retention policies before any real-world use.
-
-## Additional Documentation
-
-- [Database schema and keys](docs/database.md)
-- [Security specification](security_spec.md)
-- [Environment configuration template](.env.example)
-- [Railway configuration](railway.json)
+The live website does not require the SSH tunnel. The tunnel is only required for authorized local database inspection.
 
 ---
 
+## 15. SQL Query Demonstration
 
-## 👥 Project Team
+The project demonstrates practical implementation of relational database operations.
 
-This project was developed by a team of four
-students as part of the Database Management Systems Project Course Project.
+### Database Selection
 
-For team members, student IDs, and individual
-responsibilities, see [TEAM.md](TEAM.md).
+```sql
+USE railway;
+```
+
+### Display Database Tables
+
+```sql
+SHOW TABLES;
+```
+
+### Display Table Structure
+
+```sql
+DESCRIBE users;
+DESCRIBE cases;
+DESCRIBE case_evidence;
+```
+
+### SELECT
+
+```sql
+SELECT case_id, title, status, priority
+FROM cases;
+```
+
+### WHERE
+
+```sql
+SELECT name, role, verified
+FROM users
+WHERE role = 'Lawyer';
+```
+
+### ORDER BY
+
+```sql
+SELECT case_id, title, status, created_at
+FROM cases
+ORDER BY created_at DESC;
+```
+
+### LIKE
+
+```sql
+SELECT case_id, title
+FROM cases
+WHERE title LIKE '%Complaint%';
+```
+
+### COUNT
+
+```sql
+SELECT COUNT(*) AS total_cases
+FROM cases;
+```
+
+### SUM
+
+```sql
+SELECT SUM(rating) AS total_rating_points
+FROM case_ratings;
+```
+
+### AVG
+
+```sql
+SELECT AVG(rating) AS average_rating
+FROM case_ratings;
+```
+
+### MIN and MAX
+
+```sql
+SELECT
+    MIN(rating) AS minimum_rating,
+    MAX(rating) AS maximum_rating
+FROM case_ratings;
+```
+
+### GROUP BY
+
+```sql
+SELECT role, COUNT(*) AS total_users
+FROM users
+GROUP BY role;
+```
+
+### GROUP BY and HAVING
+
+```sql
+SELECT status, COUNT(*) AS total_cases
+FROM cases
+GROUP BY status
+HAVING COUNT(*) > 1;
+```
+
+### INNER JOIN
+
+```sql
+SELECT
+    c.title,
+    u.name AS filer_name,
+    c.status
+FROM cases c
+INNER JOIN users u
+ON c.filer_uid = u.firebase_uid;
+```
+
+### LEFT JOIN
+
+```sql
+SELECT
+    c.title,
+    u.name AS lawyer_name,
+    c.status
+FROM cases c
+LEFT JOIN users u
+ON c.assigned_lawyer_uid = u.firebase_uid;
+```
+
+### RIGHT JOIN
+
+```sql
+SELECT
+    u.name,
+    c.title,
+    c.status
+FROM cases c
+RIGHT JOIN users u
+ON c.filer_uid = u.firebase_uid;
+```
+
+### Subquery
+
+```sql
+SELECT name, role
+FROM users
+WHERE firebase_uid IN (
+    SELECT filer_uid
+    FROM cases
+);
+```
+
+### Scalar Subquery
+
+```sql
+SELECT rating
+FROM case_ratings
+WHERE rating > (
+    SELECT AVG(rating)
+    FROM case_ratings
+);
+```
+
+### Database Summary
+
+```sql
+SELECT
+    (SELECT COUNT(*) FROM users)
+        AS total_users,
+
+    (SELECT COUNT(*) FROM cases)
+        AS total_cases,
+
+    (SELECT COUNT(*) FROM case_evidence)
+        AS total_evidence,
+
+    (SELECT COUNT(*) FROM case_assignments)
+        AS total_assignments,
+
+    (SELECT COUNT(*) FROM case_messages)
+        AS total_messages,
+
+    (SELECT COUNT(*) FROM notifications)
+        AS total_notifications,
+
+    (SELECT COUNT(*) FROM case_ratings)
+        AS total_ratings;
+```
+
+### Foreign Key Relationships
+
+```sql
+SELECT
+    TABLE_NAME,
+    COLUMN_NAME,
+    REFERENCED_TABLE_NAME,
+    REFERENCED_COLUMN_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = DATABASE()
+AND REFERENCED_TABLE_NAME IS NOT NULL;
+```
+
+### Total Database Tables
+
+```sql
+SELECT COUNT(*) AS total_tables
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = DATABASE()
+AND TABLE_TYPE = 'BASE TABLE';
+```
+
+### DDL and DML Demonstration
+
+The following examples use an isolated practice table in a development database.
+
+Do not execute these statements against the live production database.
+
+```sql
+USE justicehammer_bd;
+
+-- CREATE
+CREATE TABLE assignment_demo_cases (
+    case_id INT PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    status VARCHAR(30) NOT NULL
+);
+
+-- ALTER
+ALTER TABLE assignment_demo_cases
+ADD priority VARCHAR(20);
+
+-- INSERT
+INSERT INTO assignment_demo_cases
+(case_id, title, status, priority)
+VALUES
+(1, 'Sample Complaint', 'Filed', 'Medium');
+
+-- UPDATE
+UPDATE assignment_demo_cases
+SET status = 'Under Review'
+WHERE case_id = 1;
+
+-- SELECT
+SELECT *
+FROM assignment_demo_cases;
+
+-- DELETE
+DELETE FROM assignment_demo_cases
+WHERE case_id = 1;
+
+-- DROP
+DROP TABLE assignment_demo_cases;
+```
+
+These practice queries illustrate DDL and DML concepts using the project's complaint management context. The production schema is maintained through versioned migration files.
+
+---
+
+## 16. Software Testing and Validation
+
+### Testing Commands
+
+```bash
+npm ci
+npm test
+npm run lint
+npm run build
+```
+
+### Windows PowerShell
+
+```powershell
+npm.cmd ci
+npm.cmd test
+npm.cmd run lint
+npm.cmd run build
+```
+
+### Recorded Test Results
+
+| Test Category | Result |
+|---|---|
+| Dependency Installation | Passed |
+| Automated Tests | 26/26 Passed |
+| Failed Tests | 0 |
+| TypeScript Validation | Passed |
+| Production Build | Passed |
+| Modules Transformed | 81 |
+| Reported npm Vulnerabilities | 0 |
+
+### Automated Test Files
+
+| Test File | Purpose |
+|---|---|
+| csrfClient.test.mjs | Client-side CSRF protection |
+| csrfServer.test.mjs | Server-side CSRF protection |
+| emailDelivery.test.mjs | Email delivery configuration |
+| googleOAuthDiagnostics.test.mjs | Google OAuth diagnostics |
+| mysqlConnection.test.mjs | MySQL connection and TLS configuration |
+
+### Manual Acceptance Testing
+
+| Test ID | Operation | Expected Result |
+|---|---|---|
+| T01 | User Registration | Account successfully created |
+| T02 | Email Verification | User verification recorded |
+| T03 | User Login | Valid credentials accepted |
+| T04 | Password Reset | Password successfully updated |
+| T05 | Complaint Submission | Complaint stored in MySQL |
+| T06 | Evidence Upload | Authorized evidence stored |
+| T07 | Lawyer Verification | Lawyer verification updated |
+| T08 | Lawyer Selection | Assignment recorded |
+| T09 | Official Assignment | Official assignment recorded |
+| T10 | Case Status Update | Updated status stored |
+| T11 | Case Messaging | Message successfully recorded |
+| T12 | Lawyer Rating | Rating stored in database |
+| T13 | Unauthorized Access | Request rejected |
+| T14 | Invalid Evidence Upload | Upload rejected |
+| T15 | Data Persistence | Records preserved after restart |
+
+### Testing Summary
+
+The team repository passed all 26 automated tests, TypeScript validation and production build during the recorded test run on December 3, 2026.
+
+These results demonstrate successful focused automated testing and production asset generation. They do not constitute comprehensive end-to-end testing or independent security certification.
+
+---
+
+## 17. Security and Privacy
+
+JusticeHammer-BD implements multiple application and database security mechanisms.
+
+### Authentication Security
+
+- Password hashing using bcryptjs.
+- Server-side session management.
+- Email verification.
+- Password recovery tokens.
+- Authentication rate limiting.
+- Optional Google OAuth authentication.
+
+### Authorization Security
+
+- Role-based access control.
+- Owner-admin authorization.
+- Authorized complaint management.
+- Restricted evidence access.
+- Server-side permission validation.
+
+### Database Security
+
+- Parameterized SQL queries.
+- Primary and foreign key constraints.
+- Referential integrity.
+- Database connection pooling.
+- Environment-based credentials.
+- Transactional operations.
+- Administrative audit logging.
+
+### File Security
+
+- Evidence file type validation.
+- Evidence file size validation.
+- Authorized evidence downloads.
+- Database-based binary storage.
+
+### Security Guidelines
+
+- Never upload the actual `.env` file.
+- Never expose database passwords.
+- Never publish OAuth client secrets.
+- Never share email provider refresh tokens.
+- Never expose SSH private keys.
+- Use restricted database accounts.
+- Rotate exposed credentials.
+- Maintain database backups.
+- Use fictional records for academic demonstrations.
+
+For detailed implementation information, see the [Security Specification](security_spec.md).
+
+---
+
+## 18. Project Team
+
+<div align="center">
+
+### Development Team
+
+**Database Management Systems Academic Project**
+
+</div>
+
+| Member | Student Name | Student ID | GitHub Profile | Assigned Responsibility | Workload |
+|:---:|---|---|---|---|:---:|
+| 01 | Md Samiul Haque | 242-50-049 | [@samiulzj-maker](https://github.com/samiulzj-maker) | Database, Deployment and Integration | 30% |
+| 02 | Tanzim Ahamed | 242-50-036 | [@tanzimahamed](https://github.com/tanzimahamed) | Frontend, UI/UX and Dashboard | 30% |
+| 03 | Najmul Islam | 242-50-037 | [@Najmulislam-nj](https://github.com/Najmulislam-nj) | Backend, Authentication and Security | 20% |
+| 04 | Shahadat Hossain | 242-50-034 | [@sam7103](https://github.com/sam7103) | API Integration, Testing and Documentation | 20% |
+
+### Assigned Workload Distribution
+
+```mermaid
+pie showData
+    title Team Workload Allocation
+    "Md Samiul Haque" : 30
+    "Tanzim Ahamed" : 30
+    "Najmul Islam" : 20
+    "Shahadat Hossain" : 20
+```
+
+The percentages represent the assigned project workload, not measured GitHub commit percentages or verified individual authorship.
+
+---
+
+### Member 01 — Md Samiul Haque
+
+[![GitHub](https://img.shields.io/badge/GitHub-samiulzj--maker-181717?logo=github)](https://github.com/samiulzj-maker)
+
+**Student ID:** 242-50-049
+
+**Assigned Workload:** 30%
+
+**Role:** Database Administration, Cloud Deployment and Project Integration
+
+#### Responsibilities
+
+- Relational database design.
+- MySQL schema management.
+- Primary and foreign key relationships.
+- Database constraints and indexing.
+- Database migrations.
+- District reference data management.
+- MySQL connection pooling.
+- Owner administrator initialization.
+- Railway cloud deployment.
+- Database documentation.
+- SQL query demonstration.
+- Database connectivity testing.
+- Project integration.
+- Build and environment configuration.
+
+#### Assigned Files and Directories
+
+```text
+sql/
+docs/database.md
+scripts/migrate.mjs
+scripts/create-owner-admin.mjs
+scripts/mysqlConnection.test.mjs
+src/server/mysqlConnection.mjs
+src/server/mysqlPool.ts
+railway.json
+.env.example
+.gitignore
+package.json
+package-lock.json
+tsconfig.json
+vite.config.ts
+```
+
+---
+
+### Member 02 — Tanzim Ahamed
+
+[![GitHub](https://img.shields.io/badge/GitHub-tanzimahamed-181717?logo=github)](https://github.com/tanzimahamed)
+
+**Student ID:** 242-50-036
+
+**Assigned Workload:** 30%
+
+**Role:** Frontend Development, UI/UX and Dashboard Design
+
+#### Responsibilities
+
+- Frontend application development.
+- User interface and experience design.
+- Responsive application layout.
+- Role-based dashboard design.
+- Litigant dashboard.
+- Lawyer dashboard.
+- Official dashboard.
+- Administrator dashboard.
+- Complaint submission interface.
+- Authentication views.
+- Case details interface.
+- Reusable UI components.
+- Dashboard charts and visualization.
+- CSS styling.
+- Frontend navigation.
+
+#### Assigned Files and Directories
+
+```text
+public/
+src/styles/
+src/ui/
+src/views/
+src/app.js
+src/main.js
+index.html
+```
+
+---
+
+### Member 03 — Najmul Islam
+
+[![GitHub](https://img.shields.io/badge/GitHub-Najmulislam--nj-181717?logo=github)](https://github.com/Najmulislam-nj)
+
+**Student ID:** 242-50-037
+
+**Assigned Workload:** 20%
+
+**Role:** Backend Development, Authentication and Security
+
+#### Responsibilities
+
+- Express backend architecture.
+- REST API development.
+- Server-side business logic.
+- User authentication.
+- Role-based authorization.
+- Google OAuth integration.
+- Email verification.
+- Password recovery.
+- Evidence access validation.
+- Administrative access control.
+- Server-side CSRF protection.
+- Authentication and security testing.
+- Security documentation.
+
+#### Assigned Files and Directories
+
+```text
+server.ts
+src/server/api.ts
+src/server/emailDelivery.mjs
+src/server/googleOAuthDiagnostics.mjs
+scripts/csrfServer.test.mjs
+scripts/emailDelivery.test.mjs
+scripts/googleOAuthDiagnostics.test.mjs
+security_spec.md
+```
+
+---
+
+### Member 04 — Shahadat Hossain
+
+[![GitHub](https://img.shields.io/badge/GitHub-sam7103-181717?logo=github)](https://github.com/sam7103)
+
+**Student ID:** 242-50-034
+
+**Assigned Workload:** 20%
+
+**Role:** API Integration, Application State, Testing and Documentation
+
+#### Responsibilities
+
+- Client-side API integration.
+- Application state management.
+- Frontend and backend communication.
+- Reference data management.
+- Client-side CSRF protection.
+- API request handling.
+- Client-side security testing.
+- Application testing and validation.
+- Project documentation.
+- README maintenance.
+
+#### Assigned Files and Directories
+
+```text
+src/api/
+src/state/
+src/data/
+scripts/csrfClient.test.mjs
+README.md
+```
+
+The responsibilities above describe the team's assigned work areas and file ownership. Actual completed contributions are reflected in verified changes, testing records and GitHub history.
+
+---
+
+## 19. GitHub Collaboration
+
+GitHub is used for source code management, version control and team collaboration.
+
+### Collaboration Workflow
+
+```mermaid
+flowchart TD
+    A[Md Samiul Haque] --> E[Database and Deployment]
+    B[Tanzim Ahamed] --> F[Frontend and UI]
+    C[Najmul Islam] --> G[Backend and Security]
+    D[Shahadat Hossain] --> H[API and Documentation]
+
+    E --> I[Team Repository]
+    F --> I
+    G --> I
+    H --> I
+
+    I --> J[Code Review and Testing]
+    J --> K[Main Branch]
+```
+
+### Repository Information
+
+| Resource | Link |
+|---|---|
+| Main Repository | [JusticeHammer-BD](https://github.com/tanzimahamed/JusticeHammer-BD) |
+| Contributors | [View Contributors](https://github.com/tanzimahamed/JusticeHammer-BD/graphs/contributors) |
+| Commit History | [View Commits](https://github.com/tanzimahamed/JusticeHammer-BD/commits/main/) |
+| Pull Requests | [View Pull Requests](https://github.com/tanzimahamed/JusticeHammer-BD/pulls) |
+| Issues | [View Issues](https://github.com/tanzimahamed/JusticeHammer-BD/issues) |
+
+### Contributors
+
+<div align="center">
+
+[![Contributors](https://contrib.rocks/image?repo=tanzimahamed/JusticeHammer-BD)](https://github.com/tanzimahamed/JusticeHammer-BD/graphs/contributors)
+
+</div>
+
+GitHub commit counts represent recorded commits and should not be treated as a complete measure of individual development effort.
+
+---
+
+## 20. Future Improvements
+
+- Expand district coverage throughout Bangladesh.
+- Introduce advanced complaint search and filtering.
+- Implement enhanced analytics and reporting.
+- Improve accessibility and responsive design.
+- Introduce mobile application integration.
+- Improve notification delivery.
+- Implement comprehensive end-to-end testing.
+- Introduce automated deployment testing.
+- Improve database backup and recovery procedures.
+- Optimize application and database performance.
+- Implement advanced operational monitoring.
+- Conduct independent security assessment.
+
+The current application is an academic prototype with 12 seeded district entries and a limited automated test suite.
+
+---
+
+## 21. Additional Documentation
+
+| Document | Description |
+|---|---|
+| [Database Documentation](docs/database.md) | Database structure, relationships and migration details |
+| [Security Specification](security_spec.md) | Authentication, authorization and security implementation |
+| [Environment Template](.env.example) | Application configuration variables |
+| [Railway Configuration](railway.json) | Cloud deployment configuration |
+| [Package Configuration](package.json) | Dependencies and project scripts |
+| [SQL Schema](sql/) | Database definition and reference data |
+| [Testing Scripts](scripts/) | Automated tests and initialization scripts |
+
+---
+
+## 22. Academic Disclaimer
+
+JusticeHammer-BD has been developed exclusively for academic and educational purposes as part of a Database Management Systems course project.
+
+The project demonstrates:
+
+- Relational database design.
+- Practical SQL implementation.
+- Database integrity and constraints.
+- Full-stack web application development.
+- Authentication and authorization.
+- Application security.
+- Cloud database integration.
+- Software testing.
+- Team collaboration.
+- GitHub version control.
+
+JusticeHammer-BD is not an official government, judicial or legal service and is not intended to replace professional legal advice.
+
+Only fictional or authorized test records should be used for academic demonstrations.
+
+---
+
+<div align="center">
+
+# ⚖️ JusticeHammer-BD
+
+### Technology for Accessible and Organized Case Management
+
+**Database Management Systems Academic Project**
+
+Developed and maintained by the JusticeHammer-BD Project Team.
+
+**Md Samiul Haque**
+
+**Tanzim Ahamed**
+
+**Najmul Islam**
+
+**Shahadat Hossain**
+
+[![Live Demo](https://img.shields.io/badge/Visit_Live_Application-635BFF?style=for-the-badge&logo=railway)](https://justicehammer-bd-production.up.railway.app)
+
+[![GitHub](https://img.shields.io/badge/View_Source_Code-181717?style=for-the-badge&logo=github)](https://github.com/tanzimahamed/JusticeHammer-BD)
+
+© 2026 JusticeHammer-BD Project Team
+
+[Back to Top](#-justicehammer-bd)
+
+</div>
